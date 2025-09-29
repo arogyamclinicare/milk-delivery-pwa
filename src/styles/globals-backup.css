@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Typography - Inter font family */
+  --font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-size: 16px;
+  
+  /* BrainGrid Milk Color System - Modern Purple Palette */
+  /* Primary - Purple Palette (Main 60%) */
+  --primary: #5e69ee; /* Main purple */
+  --primary-50: #f4f4ff;
+  --primary-100: #ebebff;
+  --primary-200: #d8daff;
+  --primary-300: #b8bcff;
+  --primary-400: #9095ff;
+  --primary-500: #5e69ee;
+  --primary-600: #4c57d9;
+  --primary-700: #3c46c4;
+  --primary-800: #2f38a0;
+  --primary-900: #242a7c;
+  --primary-hover: #4c57d9;
+  --primary-foreground: #ffffff;
+  
+  /* Neutrals - Clean modern scale with secondary (30%) */
+  --background: #ffffff;
+  --foreground: #1a1b2e; /* Deep purple-tinged dark */
+  --card: #ffffff;
+  --card-foreground: #1a1b2e;
+  --popover: #ffffff;
+  --popover-foreground: #1a1b2e;
+  
+  /* Secondary & Muted with modern light palette (30%) */
+  --secondary: #F5F5FA; /* Secondary light */
+  --secondary-foreground: #4a4b5c; /* Darker purple-gray */
+  --muted: #F5F5FA; /* Secondary light */
+  --muted-foreground: #6b6c7e; /* Medium purple-gray */
+  --accent: #39AFEA; /* Accent blue (10%) */
+  --accent-foreground: #ffffff;
+  
+  /* Enhanced Status Colors with variations */
+  --success: #16a34a; /* Green 600 */
+  --success-50: #f0fdf4;
+  --success-100: #dcfce7;
+  --success-200: #bbf7d0;
+  --success-500: #22c55e;
+  --success-foreground: #ffffff;
+  
+  --warning: #d97706; /* Amber 600 */
+  --warning-50: #fffbeb;
+  --warning-100: #fef3c7;
+  --warning-200: #fde68a;
+  --warning-500: #f59e0b;
+  --warning-foreground: #ffffff;
+  
+  --destructive: #dc2626; /* Red 600 */
+  --destructive-50: #fef2f2;
+  --destructive-100: #fee2e2;
+  --destructive-200: #fecaca;
+  --destructive-500: #ef4444;
+  --destructive-foreground: #ffffff;
+  
+  /* Enhanced Semantic colors for milk delivery app */
+  --delivery: #16a34a; /* Green for deliveries */
+  --delivery-light: #dcfce7;
+  --delivery-dark: #15803d;
+  --payment: #39AFEA; /* Accent blue for payments */
+  --payment-light: #e6f7ff;
+  --payment-dark: #2e8bc7;
+  --pending: #d97706; /* Amber for pending amounts */
+  --pending-light: #fef3c7;
+  --pending-dark: #b45309;
+  --completed: #16a34a; /* Green for completed */
+  --completed-light: #dcfce7;
+  --completed-dark: #15803d;
+  --route: #5e69ee; /* Primary purple for route management */
+  --route-light: #ebebff;
+  --urgent: #dc2626; /* Red for urgent items */
+  --urgent-light: #fee2e2;
+  
+  /* Borders & Inputs */
+  --border: #e8e9f0; /* Light purple-gray */
+  --input: transparent;
+  --input-background: #F5F5FA; /* Secondary light */
+  --ring: #5e69ee; /* Primary purple */
+  
+  /* Design Tokens */
+  --radius: 12px; /* 12px radius as specified */
+  --spacing-unit: 4px; /* 4pt spacing grid */
+  
+  /* Font weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Elevation shadows */
+  --elevation-0: none;
+  --elevation-2: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --elevation-8: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+  --background: #1a1b2e; /* Deep purple-dark */
+  --foreground: #F5F5FA; /* Light secondary */
+  --card: #262745; /* Dark purple card */
+  --card-foreground: #F5F5FA;
+  --popover: #262745;
+  --popover-foreground: #F5F5FA;
+  --primary: #7078ff; /* Lighter purple for dark mode */
+  --primary-hover: #5e69ee;
+  --secondary: #2a2b42; /* Dark secondary */
+  --secondary-foreground: #F5F5FA;
+  --muted: #2a2b42;
+  --muted-foreground: #9a9bb0; /* Medium purple-gray */
+  --accent: #39AFEA; /* Accent blue stays same */
+  --accent-foreground: #ffffff;
+  --border: #3c3d58;
+  --input-background: #262745;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-50: var(--success-50);
+  --color-success-100: var(--success-100);
+  --color-success-200: var(--success-200);
+  --color-success-500: var(--success-500);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-50: var(--warning-50);
+  --color-warning-100: var(--warning-100);
+  --color-warning-200: var(--warning-200);
+  --color-warning-500: var(--warning-500);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-50: var(--destructive-50);
+  --color-destructive-100: var(--destructive-100);
+  --color-destructive-200: var(--destructive-200);
+  --color-destructive-500: var(--destructive-500);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-delivery: var(--delivery);
+  --color-delivery-light: var(--delivery-light);
+  --color-delivery-dark: var(--delivery-dark);
+  --color-payment: var(--payment);
+  --color-payment-light: var(--payment-light);
+  --color-payment-dark: var(--payment-dark);
+  --color-pending: var(--pending);
+  --color-pending-light: var(--pending-light);
+  --color-pending-dark: var(--pending-dark);
+  --color-completed: var(--completed);
+  --color-completed-light: var(--completed-light);
+  --color-completed-dark: var(--completed-dark);
+  --color-route: var(--route);
+  --color-route-light: var(--route-light);
+  --color-urgent: var(--urgent);
+  --color-urgent-light: var(--urgent-light);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: var(--radius);
+  --radius-xl: 16px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Mobile-first optimizations */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent pull-to-refresh on mobile */
+    overscroll-behavior-y: contain;
+    /* Improve touch scrolling */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Safe area handling for mobile devices */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Touch-friendly focus states */
+  button:focus-visible,
+  [role="button"]:focus-visible {
+    @apply outline-2 outline-ring;
+  }
+}
+
+/**
+ * Professional Typography System - Inter font
+ * Following design specs: headings 700 (17–20px), body 500 (14–16px), helper 12px/500
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: 20px;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.4;
+    }
+
+    h4 {
+      font-size: 16px;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: 16px;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+    }
+
+    button {
+      font-size: 16px;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+    }
+
+    input, textarea {
+      font-size: 16px; /* Prevent zoom on iOS */
+      font-weight: var(--font-weight-normal);
+      line-height: 1.4;
+    }
+
+    /* Helper text */
+    .text-helper {
+      font-size: 12px;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+    }
+  }
+}
+
+/* Mobile-specific optimizations */
+@layer utilities {
+  /* Touch-friendly minimum sizes */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* 4pt spacing grid utilities */
+  .space-1 { margin: calc(var(--spacing-unit) * 1); }
+  .space-2 { margin: calc(var(--spacing-unit) * 2); }
+  .space-3 { margin: calc(var(--spacing-unit) * 3); }
+  .space-4 { margin: calc(var(--spacing-unit) * 4); }
+  .space-6 { margin: calc(var(--spacing-unit) * 6); }
+  .space-8 { margin: calc(var(--spacing-unit) * 8); }
+
+  /* Elevation utilities */
+  .elevation-0 { box-shadow: var(--elevation-0); }
+  .elevation-2 { box-shadow: var(--elevation-2); }
+  .elevation-8 { box-shadow: var(--elevation-8); }
+
+  /* Professional animations - optimized */
+  .animate-smooth {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  
+  .animate-smooth-250 {
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  /* Reduce motion for performance */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-smooth,
+    .animate-smooth-250 {
+      transition: none;
+    }
+  }
+}
